@@ -45,7 +45,6 @@ jobs:
         id: meta
         shell: bash
         run: |
-          # Determine tag name
           TAG_INPUT="${{ inputs.tag }}"
           if [ -n "$TAG_INPUT" ]; then
             TAG="$TAG_INPUT"
@@ -53,15 +52,10 @@ jobs:
             TAG="${GITHUB_REF_NAME}"
           fi
 
-          # Strip leading 'v' for docker tag
           VERSION="${TAG#v}"
-
           BASE="${{ env.REGISTRY }}/${{ env.ORG }}/${{ matrix.image }}"
           TAGS="${BASE}:${VERSION}"
 
-          # Only push :latest for stable releases
-          # - release event: follow github.event.release.prerelease
-          # - workflow_dispatch: follow inputs.publish_latest
           if [ "${{ github.event_name }}" = "release" ]; then
             if [ "${{ github.event.release.prerelease }}" != "true" ]; then
               TAGS="${TAGS}\n${BASE}:latest"
@@ -72,9 +66,13 @@ jobs:
             fi
           fi
 
-          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
-          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
-          echo -e "tags<<EOF\n$TAGS\nEOF" >> "$GITHUB_OUTPUT"
+          {
+            echo "tag=$TAG"
+            echo "version=$VERSION"
+            echo "tags<<EOF"
+            echo -e "$TAGS"
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
