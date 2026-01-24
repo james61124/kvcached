@@ -1,0 +1,14 @@
+{"engine":"sglang","mode":"without","model":"Qwen/Qwen2.5-0.5B-Instruct","dataset":"random","request_rate":40,"random_input_len":2048,"random_output_len":64,"server_extra_args":"--tp 1","client_extra_args":""}
+{"engine":"sglang","mode":"with","model":"Qwen/Qwen2.5-0.5B-Instruct","dataset":"random","request_rate":40,"random_input_len":2048,"random_output_len":64,"server_extra_args":"--tp 1","client_extra_args":""}
+
+{"engine":"sglang","mode":"without","model":"Qwen/Qwen2.5-0.5B-Instruct","dataset":"random","request_rate":40,"random_input_len":2048,"random_output_len":128,"server_extra_args":"--tp 1","client_extra_args":""}
+{"engine":"sglang","mode":"with","model":"Qwen/Qwen2.5-0.5B-Instruct","dataset":"random","request_rate":40,"random_input_len":2048,"random_output_len":128,"server_extra_args":"--tp 1","client_extra_args":""}
+
+{"engine":"sglang","mode":"without","model":"Qwen/Qwen2.5-0.5B-Instruct","dataset":"random","request_rate":40,"random_input_len":2048,"random_output_len":256,"server_extra_args":"--tp 1","client_extra_args":""}
+{"engine":"sglang","mode":"with","model":"Qwen/Qwen2.5-0.5B-Instruct","dataset":"random","request_rate":40,"random_input_len":2048,"random_output_len":256,"server_extra_args":"--tp 1","client_extra_args":""}
+
+{"engine":"sglang","mode":"without","model":"Qwen/Qwen2.5-0.5B-Instruct","dataset":"random","request_rate":40,"random_input_len":2048,"random_output_len":384,"server_extra_args":"--tp 1","client_extra_args":""}
+{"engine":"sglang","mode":"with","model":"Qwen/Qwen2.5-0.5B-Instruct","dataset":"random","request_rate":40,"random_input_len":2048,"random_output_len":384,"server_extra_args":"--tp 1","client_extra_args":""}
+
+{"engine":"sglang","mode":"without","model":"Qwen/Qwen2.5-0.5B-Instruct","dataset":"random","request_rate":40,"random_input_len":2048,"random_output_len":512,"server_extra_args":"--tp 1","client_extra_args":""}
+{"engine":"sglang","mode":"with","model":"Qwen/Qwen2.5-0.5B-Instruct","dataset":"random","request_rate":40,"random_input_len":2048,"random_output_len":512,"server_extra_args":"--tp 1","client_extra_args":""}
